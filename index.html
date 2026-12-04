@@ -23,7 +23,7 @@
       <label class="field-label">Structure file</label>
       <div class="dropzone" id="dropzone">
         <div class="dropzone-icon">⬡</div>
-        <p><strong>Drop CIF or XYZ here</strong> or click to browse</p>
+        <p><strong>Drop CIF or XYZ anywhere</strong> or click to browse</p>
         <p style="margin-top:.2rem;font-size:.7rem;color:var(--text3)">
           CIF: multiple data blocks supported · XYZ: Cartesian coordinates
         </p>
@@ -94,6 +94,13 @@
   </section>
 
 </main>
+
+<div id="drop-overlay" aria-hidden="true">
+  <div class="drop-overlay-box">
+    <div class="drop-overlay-icon">⬡</div>
+    <div class="drop-overlay-text">Drop CIF or XYZ file</div>
+  </div>
+</div>
 
 <footer id="statusbar">
   <div class="status-item">

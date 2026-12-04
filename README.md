@@ -132,7 +132,8 @@ may not be as robust as Qhull for degenerate or nearly coplanar point sets.
 
 ## Features
 
-- Load local `.cif` and `.xyz` files.
+- Load local `.cif` and `.xyz` files — drop them anywhere on the browser window
+  or click the dropzone to browse.
 - Supports multi-block CIF files.
 - Supports multi-XYZ files.
 - Automatic central atom detection.
@@ -171,7 +172,7 @@ or host the repository as a static website.
 
 Then:
 
-1. drop a CIF or XYZ file into the dropzone,
+1. drop a CIF or XYZ file anywhere onto the app window (or click the dropzone),
 2. select/deselect metal sites if needed,
 3. adjust options,
 4. inspect the CShM and geometry results,

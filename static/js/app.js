@@ -71,24 +71,53 @@ if (viewerToggle && viewerPanel) {
 }
 
 // ── Drag & Drop / file picker ─────────────────────────────────────────────────
+// The whole browser window is a drop target. A full-window overlay is shown
+// while files are dragged over the page; the left-panel dropzone is
+// highlighted as well and still opens the file picker on click.
+const dropOverlay = document.getElementById('drop-overlay');
+let dragDepth = 0;
+
+function isFileDrag(e) {
+  return Array.from(e.dataTransfer?.types ?? []).includes('Files');
+}
+
+function setDragUI(on) {
+  document.body.classList.toggle('file-drag', on);
+  if (dropzone) dropzone.classList.toggle('drag-over', on);
+  if (dropOverlay) dropOverlay.setAttribute('aria-hidden', on ? 'false' : 'true');
+}
+
+window.addEventListener('dragenter', e => {
+  if (!isFileDrag(e)) return;
+  e.preventDefault();
+  dragDepth++;
+  setDragUI(true);
+});
+
+window.addEventListener('dragover', e => {
+  if (!isFileDrag(e)) return;
+  // Required, otherwise the browser opens the file instead of dropping it.
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+});
+
+window.addEventListener('dragleave', e => {
+  if (!isFileDrag(e)) return;
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) setDragUI(false);
+});
+
+window.addEventListener('drop', e => {
+  if (!isFileDrag(e)) return;
+  e.preventDefault();
+  dragDepth = 0;
+  setDragUI(false);
+
+  const file = e.dataTransfer.files?.[0];
+  if (file) loadFile(file);
+});
+
 if (dropzone) {
-  dropzone.addEventListener('dragover', e => {
-    e.preventDefault();
-    dropzone.classList.add('drag-over');
-  });
-
-  dropzone.addEventListener('dragleave', () => {
-    dropzone.classList.remove('drag-over');
-  });
-
-  dropzone.addEventListener('drop', e => {
-    e.preventDefault();
-    dropzone.classList.remove('drag-over');
-
-    const file = e.dataTransfer.files?.[0];
-    if (file) loadFile(file);
-  });
-
   dropzone.addEventListener('click', () => {
     if (fileInput) fileInput.click();
   });
@@ -98,6 +127,8 @@ if (fileInput) {
   fileInput.addEventListener('change', () => {
     const file = fileInput.files?.[0];
     if (file) loadFile(file);
+    // Allow picking the same file again.
+    fileInput.value = '';
   });
 }
 
