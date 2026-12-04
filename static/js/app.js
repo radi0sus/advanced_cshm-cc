@@ -452,6 +452,8 @@ function onTolChange(resultIdx, tol) {
 
     if (r.key === state.activeKey) {
       showInViewer(r);
+    } else {
+      markActiveResultCard(state.activeKey);
     }
     
     setStatus(
@@ -459,7 +461,7 @@ function onTolChange(resultIdx, tol) {
       activeLigands.length >= 2 ? 'ok' : 'err'
     );   
     
-  }, 250);
+  }, 30);
 }
 
 function onLigandToggle(resultIdx, key) {

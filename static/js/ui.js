@@ -43,6 +43,9 @@ function renderResults(results, container, onFocus, onTolChange, onLigandToggle)
     const idx = parseInt(slider.dataset.idx, 10);
     const label = slider.closest('.result-card')?.querySelector('.card-tol-value');
 
+    // Live label while dragging; recalculate on release ('change').
+    // Recalculating during 'input' re-renders the cards and replaces the
+    // slider element under the pointer, which aborts the drag.
     slider.addEventListener('input', () => {
       const tol = parseFloat(slider.value);
       const pct = tol * 100 - 100;
@@ -50,8 +53,10 @@ function renderResults(results, container, onFocus, onTolChange, onLigandToggle)
       if (label) {
         label.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(0) + '%';
       }
+    });
 
-      if (onTolChange) onTolChange(idx, tol);
+    slider.addEventListener('change', () => {
+      if (onTolChange) onTolChange(idx, parseFloat(slider.value));
     });
   });
 

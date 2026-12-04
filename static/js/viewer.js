@@ -96,7 +96,7 @@ function cssColorToNumber(value, fallback) {
   }
 
   // rgb(255, 255, 255) or rgba(...)
-  const m = s.match(/rgba?\s*$\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)/i);
+  const m = s.match(/rgba?\s*\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)/i);
   if (m) {
     const r = Math.max(0, Math.min(255, Math.round(parseFloat(m[1]))));
     const g = Math.max(0, Math.min(255, Math.round(parseFloat(m[2]))));

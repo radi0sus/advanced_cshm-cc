@@ -145,6 +145,11 @@ may not be as robust as Qhull for degenerate or nearly coplanar point sets.
   - clicking a ligand toggles it on/off,
   - CShM, CN, geometry indices and viewer update immediately.
 - 3Dmol.js viewer for coordination spheres.
+- Floating 3D viewer window:
+  - drag the title bar to move it (mouse or touch),
+  - the position is remembered,
+  - double-click the title bar to reset it,
+  - collapse/expand with the ▾ button.
 - Export results as Markdown.
 - Export coordination spheres as XYZ with the central atom at:
 

@@ -1117,3 +1117,39 @@ main {
 .result-card.active-card .result-cn-badge {
   border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
 }
+/* ── Movable 3D viewer (see static/js/viewerDrag.js) ───────────────────────── */
+
+#viewer-header {
+  cursor: grab;
+  touch-action: none; /* allow dragging with touch */
+}
+
+#viewer-header #viewer-toggle {
+  cursor: pointer;
+}
+
+/* Once moved, the viewer is positioned by inline left/top. */
+#panel-viewer.moved,
+#panel-viewer.moved.collapsed {
+  right: auto;
+  bottom: auto;
+}
+
+#panel-viewer.dragging {
+  opacity: 1;
+  box-shadow: 0 14px 40px rgba(0,0,0,.32);
+  transition: none;
+}
+
+body.viewer-dragging,
+body.viewer-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+@media (max-width: 980px) {
+  /* Without right-anchoring the width must be explicit on small screens. */
+  #panel-viewer.moved:not(.collapsed) {
+    width: calc(100vw - 1.6rem);
+  }
+}

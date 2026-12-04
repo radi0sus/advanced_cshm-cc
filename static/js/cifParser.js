@@ -50,9 +50,9 @@ function parseBlock(blk, title) {
   const atoms = [];
   for (let i = 0; i < labels.length; i++) {
     const label   = labels[i];
-    const element = typeSyms[i]
-      ? typeSyms[i].replace(/[^A-Za-z]/g, '')
-      : elementFromLabel(label);
+    // Type symbols may be "Fe", "FE", "Fe3+", "Cl1-", "?" or ".".
+    // Normalise case so radii lookups work; fall back to the label.
+    const element = normaliseCIFElement(typeSyms[i]) || normaliseCIFElement(elementFromLabel(label));
 
     const fxv = parseFloat(stripSU(fx[i] ?? '0'));
     const fyv = parseFloat(stripSU(fy[i] ?? '0'));
@@ -74,6 +74,16 @@ function parseBlock(blk, title) {
 // Strip standard uncertainty: "10.523(4)" → "10.523"
 function stripSU(s) {
   return String(s).replace(/\([^)]*\)/, '').trim();
+}
+
+// "FE" -> "Fe", "Cl1-" -> "Cl", "?" -> ""
+function normaliseCIFElement(s) {
+  const m = String(s ?? '').trim().match(/^([A-Za-z]{1,2})/);
+  if (!m) return '';
+  const raw = m[1];
+  return raw.length === 1
+    ? raw.toUpperCase()
+    : raw[0].toUpperCase() + raw[1].toLowerCase();
 }
 
 // Element symbol from label like "Fe1", "O2A", "C12"
